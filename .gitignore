@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+
+# Local database
+database/*.db
+
+# Dataset files
+dataset/*.csv
+
+# Generated model files
+models/*.pkl
+
+# Temporary files
+.DS_Store

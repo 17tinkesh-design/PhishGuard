@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | URL Security Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span>PhishGuard</span>
+        </div>
+
+        <span class="nav-label">AI SECURITY SCANNER</span>
+    </header>
+
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="tag">
+                AI-POWERED CYBERSECURITY
+            </div>
+
+            <h1>
+                Detect Malicious URLs
+                <span>Before It's Too Late.</span>
+            </h1>
+
+            <p>
+                Analyze suspicious URLs using Machine Learning
+                and identify potential phishing indicators.
+            </p>
+
+        </section>
+
+
+        <section class="scanner-card">
+
+            <h2>URL Security Scanner</h2>
+
+            <p class="card-description">
+                Enter a website URL to analyze its security.
+            </p>
+
+            <form id="scanForm">
+
+                <label for="urlInput">Website URL</label>
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="urlInput"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                        required
+                    >
+
+                    <button type="submit" id="scanButton">
+                        Analyze URL
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="privacy-note">
+                🔒 URLs are analyzed as text. Websites are not visited.
+            </p>
+
+            <div id="loading" class="loading hidden">
+                Analyzing URL...
+            </div>
+
+            <div id="errorMessage" class="error hidden"></div>
+
+        </section>
+
+
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-header">
+
+                <h2>Analysis Results</h2>
+
+                <span id="resultBadge" class="result-badge"></span>
+
+            </div>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <h3>Prediction</h3>
+
+                    <p id="prediction"></p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>Risk Score</h3>
+
+                    <p id="riskScore" class="risk-score"></p>
+
+                    <div class="progress-bar">
+                        <div id="riskProgress" class="progress-fill"></div>
+                    </div>
+
+                    <p id="riskLevel" class="risk-level"></p>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card scanned-url">
+
+                <h3>Scanned URL</h3>
+
+                <p id="scannedUrl"></p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Phishing Indicators</h3>
+
+                <div id="indicatorList"></div>
+
+            </div>
+
+            <p class="disclaimer">
+                This analysis is an automated ML-based assessment.
+                It does not guarantee that a website is safe or malicious.
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="dashboard">
+
+            <h2>Security Dashboard</h2>
+
+            <p class="section-description">
+                Overview of your URL scanning activity.
+            </p>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Scans</h3>
+                    <p id="totalScans">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Phishing Detected</h3>
+                    <p id="phishingCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Legitimate URLs</h3>
+                    <p id="legitimateCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>High Risk</h3>
+                    <p id="highRiskCount">0</p>
+                </div>
+
+            </div>
+
+
+            <!-- SCAN HISTORY -->
+
+            <div class="history-card">
+
+                <div class="history-header">
+
+                    <div>
+                        <h2>Scan History</h2>
+
+                        <p class="section-description">
+                            Previously analyzed URLs.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="clearHistoryButton"
+                        class="danger-button">
+                        Clear History
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="filter-group">
+
+                    <input
+                        type="text"
+                        id="historySearch"
+                        placeholder="Search scanned URLs..."
+                    >
+
+                    <select id="riskFilter">
+
+                        <option value="">All Risk Levels</option>
+
+                        <option value="Low">Low Risk</option>
+
+                        <option value="Medium">Medium Risk</option>
+
+                        <option value="High">High Risk</option>
+
+                    </select>
+
+                    <button
+                        type="button"
+                        id="filterButton">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- HISTORY TABLE -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>URL</th>
+                                <th>Prediction</th>
+                                <th>Risk Score</th>
+                                <th>Risk Level</th>
+                                <th>Scanned At</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+                                <td colspan="6">Loading history...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>PhishGuard © 2026 | AI-Based Malicious URL Detection</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
