@@ -12,6 +12,7 @@ dataset/*.csv
 
 # Generated model files
 models/*.pkl
+!models/best_model.pkl
 
 # Temporary files
 .DS_Store
